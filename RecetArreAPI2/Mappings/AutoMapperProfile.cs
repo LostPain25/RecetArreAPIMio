@@ -16,6 +16,11 @@ namespace RecetArreAPI2.Mappings
             CreateMap<Categoria, CategoriaDto>();
             CreateMap<CategoriaCreacionDto, Categoria>();
             CreateMap<CategoriaModificacionDto, Categoria>();
+
+            // Ingrediente mappings
+            CreateMap<Ingrediente, IngredienteDtos>();
+            CreateMap<IngredienteCreacionDto, Ingrediente>();
+            CreateMap<IngredienteModificacionDto, Ingrediente>();
         }
     }
 }

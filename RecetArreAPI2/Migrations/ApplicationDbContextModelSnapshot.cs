@@ -290,6 +290,14 @@ namespace RecetArreAPI2.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("CreadoPorUsuarioId")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("CreadoUtc")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasDefaultValueSql("CURRENT_TIMESTAMP");
+
                     b.Property<string>("Descripcion")
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)");
@@ -304,6 +312,8 @@ namespace RecetArreAPI2.Migrations
                         .HasColumnType("character varying(50)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CreadoPorUsuarioId");
 
                     b.HasIndex("Nombre")
                         .IsUnique();
@@ -363,6 +373,16 @@ namespace RecetArreAPI2.Migrations
                 });
 
             modelBuilder.Entity("RecetArreAPI2.Models.Categoria", b =>
+                {
+                    b.HasOne("RecetArreAPI2.Models.ApplicationUser", "CreadoPorUsuario")
+                        .WithMany()
+                        .HasForeignKey("CreadoPorUsuarioId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("CreadoPorUsuario");
+                });
+
+            modelBuilder.Entity("RecetArreAPI2.Models.Ingrediente", b =>
                 {
                     b.HasOne("RecetArreAPI2.Models.ApplicationUser", "CreadoPorUsuario")
                         .WithMany()

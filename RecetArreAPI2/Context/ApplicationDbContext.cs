@@ -62,10 +62,21 @@ namespace RecetArreAPI2.Context
                 entity.Property(e => e.Descripcion)
                     .HasMaxLength(500)
                     .IsRequired(false);
+                entity.Property(e => e.CreadoUtc)
+                    .IsRequired()
+                    .HasDefaultValueSql("CURRENT_TIMESTAMP");
+                // Relación con ApplicationUser
+                entity.HasOne(e => e.CreadoPorUsuario)
+                    .WithMany()
+                    .HasForeignKey(e => e.CreadoPorUsuarioId)
+                    .OnDelete(DeleteBehavior.SetNull)
+                    .IsRequired(false);
                 // Índices
                 entity.HasIndex(e => e.Nombre).IsUnique();
-             });
+                entity.HasIndex(e => e.CreadoPorUsuarioId);
+            });
 
         }   
+
     }
 }

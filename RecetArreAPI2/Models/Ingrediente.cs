@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace RecetArreAPI2.Models
 {
@@ -15,5 +16,15 @@ namespace RecetArreAPI2.Models
 
         [StringLength(500)]
         public string Descripcion { get; set; }
+
+        public DateTime CreadoUtc { get; set; } = DateTime.UtcNow;
+
+
+
+        // Relación con ApplicationUser (quién creó el ingrediente)
+        [ForeignKey("ApplicationUser")]
+        public string? CreadoPorUsuarioId { get; set; }
+
+        public ApplicationUser? CreadoPorUsuario { get; set; }
     }
 }
